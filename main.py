@@ -10,6 +10,13 @@ class TaskManager:
         self.tasks["todo"].append(task_name)
         print(f"Task '{task_name}' added to TODO.")
 
+    def delete_task(self, task_name, from_status):
+        if task_name in self.tasks[from_status]:
+            self.tasks[from_status].remove(task_name)
+            print(f"Task '{task_name}' deleted from {from_status}.")
+        else:
+            print(f"Task '{task_name}' not found in {from_status}.")
+
     def move_task(self, task_name, from_status, to_status):
         if task_name in self.tasks[from_status]:
             self.tasks[from_status].remove(task_name)
@@ -24,13 +31,6 @@ class TaskManager:
             for task in tasks:
                 print(f" - {task}")
         print()
-
-    def delete_task(self, task_name, from_status):
-        if task_name in self.tasks[from_status]:
-            self.tasks[from_status].remove(task_name)
-            print(f"Task '{task_name}' deleted from {from_status}.")
-        else:
-            print(f"Task '{task_name}' not found in {from_status}.")
 
 def main():
     print("Task Tracker Application")
